@@ -1,0 +1,30 @@
+From e919877ea69e2c75396ee084f349aa9a7dff7f12 Mon Sep 17 00:00:00 2001
+From: AveryanAlex <alex@averyan.ru>
+Date: Mon, 24 Mar 2025 12:39:37 +0300
+Subject: [PATCH] Disable vergen
+
+---
+ ui/build.rs | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/ui/build.rs b/ui/build.rs
+index b9826ab..cd29fa0 100644
+--- a/ui/build.rs
++++ b/ui/build.rs
+@@ -1,13 +1,8 @@
+ use std::process::Command;
+ 
+-use vergen::{vergen, Config};
+-
+ fn main() {
+     println!("cargo:rerun-if-changed=./src");
+ 
+-    // Save details from build environment so they can be included in the binary
+-    vergen(Config::default()).unwrap();
+-
+     if let Some(git_tag) = Command::new("git")
+         .args(["describe", "--exact-match", "--tags", "HEAD"])
+         .output()
+-- 
+2.48.1
+
